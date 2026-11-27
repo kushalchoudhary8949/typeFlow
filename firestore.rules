@@ -1,0 +1,847 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isBootstrappedAdmin() {
+      return isSignedIn()
+        && request.auth.token.email == 'kushal.choudhary8949@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin()
+        || (isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidWeekId(id) {
+      return id is string && id.size() >= 6 && id.size() <= 16 && id.matches('^[0-9]{4}-W[0-9]{2}$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isUserNotSuspended(userId) {
+      let userDoc = get(/databases/$(database)/documents/users/$(userId));
+      return !('status' in userDoc.data) || userDoc.data.status != 'suspended';
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'name', 'email', 'dailyGoalWpm', 'dailyGoalMinutes', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid',
+          'name',
+          'email',
+          'avatarUrl',
+          'dailyGoalWpm',
+          'dailyGoalMinutes',
+          'role',
+          'status',
+          'lastLoginAt',
+          'lastActiveAt',
+          'totalTests',
+          'totalPracticeSessions',
+          'totalPracticeSeconds',
+          'avgWpm',
+          'bestWpm',
+          'avgAccuracy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid is string
+        && data.uid == userId
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 80
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 160
+        && (!('avatarUrl' in data) || (data.avatarUrl is string && data.avatarUrl.size() <= 500 && data.avatarUrl.matches('^https://.*')))
+        && data.dailyGoalWpm is number
+        && data.dailyGoalWpm >= 10
+        && data.dailyGoalWpm <= 250
+        && data.dailyGoalMinutes is number
+        && data.dailyGoalMinutes >= 5
+        && data.dailyGoalMinutes <= 240
+        && (!('role' in data) || (data.role is string && data.role.size() <= 16 && data.role in ['user', 'admin']))
+        && (!('status' in data) || (data.status is string && data.status.size() <= 16 && data.status in ['active', 'inactive', 'suspended']))
+        && (!('lastLoginAt' in data) || data.lastLoginAt is timestamp)
+        && (!('lastActiveAt' in data) || data.lastActiveAt is timestamp)
+        && (!('totalTests' in data) || (data.totalTests is number && data.totalTests >= 0 && data.totalTests <= 1000000))
+        && (!('totalPracticeSessions' in data) || (data.totalPracticeSessions is number && data.totalPracticeSessions >= 0 && data.totalPracticeSessions <= 1000000))
+        && (!('totalPracticeSeconds' in data) || (data.totalPracticeSeconds is number && data.totalPracticeSeconds >= 0 && data.totalPracticeSeconds <= 100000000))
+        && (!('avgWpm' in data) || (data.avgWpm is number && data.avgWpm >= 0 && data.avgWpm <= 350))
+        && (!('bestWpm' in data) || (data.bestWpm is number && data.bestWpm >= 0 && data.bestWpm <= 350))
+        && (!('avgAccuracy' in data) || (data.avgAccuracy is number && data.avgAccuracy >= 0 && data.avgAccuracy <= 100))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTestResult(data, userId, resultId) {
+      return data.keys().hasAll([
+        'id',
+        'userId',
+        'mode',
+        'difficulty',
+        'durationSeconds',
+        'elapsedSeconds',
+        'wpm',
+        'rawWpm',
+        'accuracy',
+        'correctChars',
+        'incorrectChars',
+        'totalChars',
+        'consistency',
+        'createdAt'
+      ])
+        && data.keys().hasOnly([
+          'id',
+          'userId',
+          'mode',
+          'difficulty',
+          'sessionType',
+          'exerciseTitle',
+          'weekId',
+          'validated',
+          'durationSeconds',
+          'elapsedSeconds',
+          'wpm',
+          'rawWpm',
+          'accuracy',
+          'correctChars',
+          'incorrectChars',
+          'totalChars',
+          'consistency',
+          'createdAt'
+        ])
+        && data.id is string
+        && data.id == resultId
+        && data.userId is string
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.mode is string
+        && data.mode.size() <= 32
+        && data.mode in ['words', 'sentences', 'paragraphs', 'punctuation', 'numbers', 'custom']
+        && data.difficulty is string
+        && data.difficulty.size() <= 32
+        && data.difficulty in ['beginner', 'intermediate', 'advanced', 'expert']
+        && (!('sessionType' in data) || (data.sessionType is string && data.sessionType.size() <= 16 && data.sessionType in ['test', 'practice']))
+        && (!('exerciseTitle' in data) || (data.exerciseTitle is string && data.exerciseTitle.size() <= 120))
+        && (!('weekId' in data) || isValidWeekId(data.weekId))
+        && (!('validated' in data) || data.validated is bool)
+        && data.durationSeconds is number
+        && data.durationSeconds >= 1
+        && data.durationSeconds <= 3600
+        && data.elapsedSeconds is number
+        && data.elapsedSeconds >= 0.1
+        && data.elapsedSeconds <= 3600
+        && data.wpm is number
+        && data.wpm >= 0
+        && data.wpm <= 350
+        && data.rawWpm is number
+        && data.rawWpm >= 0
+        && data.rawWpm <= 400
+        && data.accuracy is number
+        && data.accuracy >= 0
+        && data.accuracy <= 100
+        && data.correctChars is number
+        && data.correctChars >= 0
+        && data.correctChars <= 50000
+        && data.incorrectChars is number
+        && data.incorrectChars >= 0
+        && data.incorrectChars <= 50000
+        && data.totalChars is number
+        && data.totalChars >= 0
+        && data.totalChars <= 50000
+        && data.consistency is number
+        && data.consistency >= 0
+        && data.consistency <= 100
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAdminRole(data, uid) {
+      return data.keys().hasAll(['uid', 'email', 'name', 'grantedByUid', 'grantedByEmail', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'name', 'grantedByUid', 'grantedByEmail', 'createdAt'])
+        && data.uid is string
+        && data.uid == uid
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 160
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 80
+        && data.grantedByUid is string
+        && data.grantedByUid == request.auth.uid
+        && data.grantedByEmail is string
+        && data.grantedByEmail.size() >= 3
+        && data.grantedByEmail.size() <= 160
+        && data.createdAt is timestamp;
+    }
+
+    function isValidActivityEvent(data, eventId) {
+      return data.keys().hasAll(['id', 'userId', 'userName', 'userEmail', 'eventType', 'createdAt'])
+        && data.keys().hasOnly([
+          'id',
+          'userId',
+          'userName',
+          'userEmail',
+          'eventType',
+          'wpm',
+          'accuracy',
+          'mode',
+          'exerciseTitle',
+          'createdAt'
+        ])
+        && data.id is string
+        && data.id == eventId
+        && data.userId is string
+        && data.userId == request.auth.uid
+        && data.userName is string
+        && data.userName.size() >= 1
+        && data.userName.size() <= 80
+        && data.userEmail is string
+        && data.userEmail.size() >= 3
+        && data.userEmail.size() <= 160
+        && data.eventType is string
+        && data.eventType.size() <= 32
+        && data.eventType in ['register', 'login', 'test_completed', 'practice_completed', 'profile_updated']
+        && (!('wpm' in data) || (data.wpm is number && data.wpm >= 0 && data.wpm <= 350))
+        && (!('accuracy' in data) || (data.accuracy is number && data.accuracy >= 0 && data.accuracy <= 100))
+        && (!('mode' in data) || (data.mode is string && data.mode.size() <= 32))
+        && (!('exerciseTitle' in data) || (data.exerciseTitle is string && data.exerciseTitle.size() <= 120))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAuditLog(data, logId) {
+      return data.keys().hasAll(['id', 'adminUid', 'adminEmail', 'action', 'details', 'createdAt'])
+        && data.keys().hasOnly(['id', 'adminUid', 'adminEmail', 'action', 'targetUserId', 'targetEmail', 'details', 'createdAt'])
+        && data.id is string
+        && data.id == logId
+        && data.adminUid is string
+        && data.adminUid == request.auth.uid
+        && data.adminEmail is string
+        && data.adminEmail.size() >= 3
+        && data.adminEmail.size() <= 160
+        && data.action is string
+        && data.action.size() <= 40
+        && data.action in [
+          'user_suspended',
+          'user_reactivated',
+          'user_deleted',
+          'role_updated',
+          'settings_updated',
+          'report_exported',
+          'weekly_settings_updated',
+          'weekly_winners_calculated',
+          'weekly_winners_approved',
+          'weekly_winners_rejected',
+          'weekly_winners_published'
+        ]
+        && (!('targetUserId' in data) || (data.targetUserId is string && data.targetUserId.size() <= 128))
+        && (!('targetEmail' in data) || (data.targetEmail is string && data.targetEmail.size() <= 160))
+        && data.details is string
+        && data.details.size() >= 1
+        && data.details.size() <= 320
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAdminSettings(data) {
+      return data.keys().hasAll([
+        'inactivityThresholdDays',
+        'liveOnlineWindowMinutes',
+        'allowNewRegistrations',
+        'maintenanceBanner',
+        'defaultGoalWpm',
+        'defaultGoalMinutes',
+        'updatedByUid',
+        'updatedByEmail',
+        'updatedAt'
+      ])
+        && data.keys().hasOnly([
+          'inactivityThresholdDays',
+          'liveOnlineWindowMinutes',
+          'allowNewRegistrations',
+          'maintenanceBanner',
+          'defaultGoalWpm',
+          'defaultGoalMinutes',
+          'updatedByUid',
+          'updatedByEmail',
+          'updatedAt'
+        ])
+        && data.inactivityThresholdDays is number
+        && data.inactivityThresholdDays >= 1
+        && data.inactivityThresholdDays <= 365
+        && data.liveOnlineWindowMinutes is number
+        && data.liveOnlineWindowMinutes >= 1
+        && data.liveOnlineWindowMinutes <= 1440
+        && data.allowNewRegistrations is bool
+        && data.maintenanceBanner is string
+        && data.maintenanceBanner.size() <= 240
+        && data.defaultGoalWpm is number
+        && data.defaultGoalWpm >= 10
+        && data.defaultGoalWpm <= 250
+        && data.defaultGoalMinutes is number
+        && data.defaultGoalMinutes >= 5
+        && data.defaultGoalMinutes <= 240
+        && data.updatedByUid is string
+        && data.updatedByUid == request.auth.uid
+        && data.updatedByEmail is string
+        && data.updatedByEmail.size() >= 3
+        && data.updatedByEmail.size() <= 160
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWeeklySettings(data) {
+      return data.keys().hasAll([
+        'enabled',
+        'timezone',
+        'minAccuracy',
+        'minTests',
+        'minWpm',
+        'prize1Title',
+        'prize1Description',
+        'prize2Title',
+        'prize2Description',
+        'prize3Title',
+        'prize3Description',
+        'updatedByUid',
+        'updatedAt'
+      ])
+        && data.keys().hasOnly([
+          'enabled',
+          'timezone',
+          'minAccuracy',
+          'minTests',
+          'minWpm',
+          'prize1Title',
+          'prize1Description',
+          'prize2Title',
+          'prize2Description',
+          'prize3Title',
+          'prize3Description',
+          'updatedByUid',
+          'updatedAt'
+        ])
+        && data.enabled is bool
+        && data.timezone is string
+        && data.timezone.size() >= 1
+        && data.timezone.size() <= 64
+        && data.minAccuracy is number
+        && data.minAccuracy >= 50
+        && data.minAccuracy <= 100
+        && data.minTests is number
+        && data.minTests >= 1
+        && data.minTests <= 50
+        && data.minWpm is number
+        && data.minWpm >= 0
+        && data.minWpm <= 200
+        && data.prize1Title is string && data.prize1Title.size() >= 1 && data.prize1Title.size() <= 100
+        && data.prize1Description is string && data.prize1Description.size() <= 240
+        && data.prize2Title is string && data.prize2Title.size() >= 1 && data.prize2Title.size() <= 100
+        && data.prize2Description is string && data.prize2Description.size() <= 240
+        && data.prize3Title is string && data.prize3Title.size() >= 1 && data.prize3Title.size() <= 100
+        && data.prize3Description is string && data.prize3Description.size() <= 240
+        && data.updatedByUid is string
+        && data.updatedByUid == request.auth.uid
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWeeklyCompetition(data, weekId) {
+      return data.keys().hasAll([
+        'weekId',
+        'weekLabel',
+        'timezone',
+        'startAt',
+        'endAt',
+        'status',
+        'minAccuracy',
+        'minTests',
+        'minWpm',
+        'prize1Title',
+        'prize1Description',
+        'prize2Title',
+        'prize2Description',
+        'prize3Title',
+        'prize3Description',
+        'participantCount',
+        'qualifiedCount',
+        'highestWpm',
+        'createdAt',
+        'updatedAt'
+      ])
+        && data.keys().hasOnly([
+          'weekId',
+          'weekLabel',
+          'timezone',
+          'startAt',
+          'endAt',
+          'status',
+          'minAccuracy',
+          'minTests',
+          'minWpm',
+          'prize1Title',
+          'prize1Description',
+          'prize2Title',
+          'prize2Description',
+          'prize3Title',
+          'prize3Description',
+          'participantCount',
+          'qualifiedCount',
+          'highestWpm',
+          'leaderUid',
+          'leaderName',
+          'rejectionReason',
+          'approvedByUid',
+          'publishedByUid',
+          'publishedAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.weekId is string
+        && data.weekId == weekId
+        && isValidWeekId(data.weekId)
+        && data.weekLabel is string && data.weekLabel.size() >= 1 && data.weekLabel.size() <= 80
+        && data.timezone is string && data.timezone.size() >= 1 && data.timezone.size() <= 64
+        && data.startAt is timestamp
+        && data.endAt is timestamp
+        && data.status is string
+        && data.status.size() <= 24
+        && data.status in ['active', 'pending_approval', 'approved', 'published', 'rejected', 'disabled']
+        && data.minAccuracy is number && data.minAccuracy >= 50 && data.minAccuracy <= 100
+        && data.minTests is number && data.minTests >= 1 && data.minTests <= 50
+        && data.minWpm is number && data.minWpm >= 0 && data.minWpm <= 200
+        && data.prize1Title is string && data.prize1Title.size() >= 1 && data.prize1Title.size() <= 100
+        && data.prize1Description is string && data.prize1Description.size() <= 240
+        && data.prize2Title is string && data.prize2Title.size() >= 1 && data.prize2Title.size() <= 100
+        && data.prize2Description is string && data.prize2Description.size() <= 240
+        && data.prize3Title is string && data.prize3Title.size() >= 1 && data.prize3Title.size() <= 100
+        && data.prize3Description is string && data.prize3Description.size() <= 240
+        && data.participantCount is number && data.participantCount >= 0 && data.participantCount <= 1000000
+        && data.qualifiedCount is number && data.qualifiedCount >= 0 && data.qualifiedCount <= 1000000
+        && data.highestWpm is number && data.highestWpm >= 0 && data.highestWpm <= 260
+        && (!('leaderUid' in data) || (data.leaderUid is string && data.leaderUid.size() <= 128))
+        && (!('leaderName' in data) || (data.leaderName is string && data.leaderName.size() <= 80))
+        && (!('rejectionReason' in data) || (data.rejectionReason is string && data.rejectionReason.size() <= 240))
+        && (!('approvedByUid' in data) || (data.approvedByUid is string && data.approvedByUid.size() <= 128))
+        && (!('publishedByUid' in data) || (data.publishedByUid is string && data.publishedByUid.size() <= 128))
+        && (!('publishedAt' in data) || data.publishedAt is timestamp)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWeeklyEntry(data, weekId, userId) {
+      return data.keys().hasAll([
+        'uid',
+        'weekId',
+        'displayName',
+        'bestWpm',
+        'bestAccuracy',
+        'bestRawWpm',
+        'bestConsistency',
+        'bestResultId',
+        'achievedAt',
+        'validTestsCount',
+        'updatedAt'
+      ])
+        && data.keys().hasOnly([
+          'uid',
+          'weekId',
+          'displayName',
+          'avatarUrl',
+          'bestWpm',
+          'bestAccuracy',
+          'bestRawWpm',
+          'bestConsistency',
+          'bestResultId',
+          'achievedAt',
+          'validTestsCount',
+          'updatedAt'
+        ])
+        && data.uid is string
+        && data.uid == userId
+        && data.weekId is string
+        && data.weekId == weekId
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && (!('avatarUrl' in data) || (data.avatarUrl is string && data.avatarUrl.size() <= 500 && data.avatarUrl.matches('^https://.*')))
+        && data.bestWpm is number && data.bestWpm > 0 && data.bestWpm <= 260
+        && data.bestAccuracy is number && data.bestAccuracy >= 0 && data.bestAccuracy <= 100
+        && data.bestRawWpm is number && data.bestRawWpm >= 0 && data.bestRawWpm <= 320
+        && data.bestConsistency is number && data.bestConsistency >= 0 && data.bestConsistency <= 100
+        && data.bestResultId is string && isValidId(data.bestResultId)
+        && data.achievedAt is timestamp
+        && data.validTestsCount is number && data.validTestsCount >= 1 && data.validTestsCount <= 10000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWeeklyWinner(data, winnerId) {
+      return data.keys().hasAll([
+        'id',
+        'weekId',
+        'weekLabel',
+        'startAt',
+        'endAt',
+        'rank',
+        'userId',
+        'displayName',
+        'wpm',
+        'accuracy',
+        'totalTests',
+        'prizeTitle',
+        'prizeDescription',
+        'achievedAt',
+        'status',
+        'createdAt',
+        'updatedAt'
+      ])
+        && data.keys().hasOnly([
+          'id',
+          'weekId',
+          'weekLabel',
+          'startAt',
+          'endAt',
+          'rank',
+          'userId',
+          'displayName',
+          'avatarUrl',
+          'wpm',
+          'accuracy',
+          'totalTests',
+          'prizeTitle',
+          'prizeDescription',
+          'achievedAt',
+          'status',
+          'publishedAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.id is string && data.id == winnerId
+        && isValidWeekId(data.weekId)
+        && data.weekLabel is string && data.weekLabel.size() >= 1 && data.weekLabel.size() <= 80
+        && data.startAt is timestamp
+        && data.endAt is timestamp
+        && data.rank is number && data.rank in [1, 2, 3]
+        && data.userId is string && isValidId(data.userId)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && (!('avatarUrl' in data) || (data.avatarUrl is string && data.avatarUrl.size() <= 500 && data.avatarUrl.matches('^https://.*')))
+        && data.wpm is number && data.wpm > 0 && data.wpm <= 260
+        && data.accuracy is number && data.accuracy >= 0 && data.accuracy <= 100
+        && data.totalTests is number && data.totalTests >= 1 && data.totalTests <= 10000
+        && data.prizeTitle is string && data.prizeTitle.size() >= 1 && data.prizeTitle.size() <= 100
+        && data.prizeDescription is string && data.prizeDescription.size() <= 240
+        && data.achievedAt is timestamp
+        && data.status is string && data.status.size() <= 24
+        && data.status in ['pending_approval', 'approved', 'published', 'rejected']
+        && (!('publishedAt' in data) || data.publishedAt is timestamp)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserNotification(data, notifId) {
+      return data.keys().hasAll([
+        'id',
+        'userId',
+        'weekId',
+        'weekLabel',
+        'rank',
+        'prizeTitle',
+        'prizeDescription',
+        'wpm',
+        'accuracy',
+        'title',
+        'message',
+        'linkPath',
+        'read',
+        'createdAt'
+      ])
+        && data.keys().hasOnly([
+          'id',
+          'userId',
+          'weekId',
+          'weekLabel',
+          'rank',
+          'prizeTitle',
+          'prizeDescription',
+          'wpm',
+          'accuracy',
+          'title',
+          'message',
+          'linkPath',
+          'read',
+          'createdAt',
+          'readAt'
+        ])
+        && data.id is string && data.id == notifId
+        && data.userId is string && isValidId(data.userId)
+        && isValidWeekId(data.weekId)
+        && data.weekLabel is string && data.weekLabel.size() >= 1 && data.weekLabel.size() <= 80
+        && data.rank is number && data.rank in [1, 2, 3]
+        && data.prizeTitle is string && data.prizeTitle.size() >= 1 && data.prizeTitle.size() <= 100
+        && data.prizeDescription is string && data.prizeDescription.size() <= 240
+        && data.wpm is number && data.wpm > 0 && data.wpm <= 260
+        && data.accuracy is number && data.accuracy >= 0 && data.accuracy <= 100
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 360
+        && data.linkPath is string && data.linkPath.size() >= 1 && data.linkPath.size() <= 120
+        && data.read is bool
+        && data.createdAt is timestamp
+        && (!('readAt' in data) || data.readAt is timestamp);
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (!('status' in incoming()) || incoming().status == 'active')
+        && (!('role' in incoming()) || incoming().role == 'user' || (isBootstrappedAdmin() && incoming().role == 'admin'));
+      allow update: if isValidId(userId)
+        && isSignedIn()
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Admin account management
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name',
+            'avatarUrl',
+            'dailyGoalWpm',
+            'dailyGoalMinutes',
+            'role',
+            'status',
+            'lastLoginAt',
+            'lastActiveAt',
+            'totalTests',
+            'totalPracticeSessions',
+            'totalPracticeSeconds',
+            'avgWpm',
+            'bestWpm',
+            'avgAccuracy',
+            'updatedAt'
+          ]))
+          ||
+          // Action: Owner profile, goal, or live stats update (blocked when suspended)
+          (isOwner(userId)
+            && (!('status' in existing()) || existing().status != 'suspended')
+            && (!('status' in incoming()) || incoming().status in ['active', 'inactive'])
+            && (!('role' in incoming()) || ('role' in existing() && incoming().role == existing().role))
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'name',
+              'avatarUrl',
+              'dailyGoalWpm',
+              'dailyGoalMinutes',
+              'status',
+              'lastLoginAt',
+              'lastActiveAt',
+              'totalTests',
+              'totalPracticeSessions',
+              'totalPracticeSeconds',
+              'avgWpm',
+              'bestWpm',
+              'avgAccuracy',
+              'updatedAt'
+            ]))
+        );
+      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+
+      match /testResults/{resultId} {
+        allow get: if isValidId(userId) && isValidId(resultId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && ((isOwner(userId) && existing().userId == request.auth.uid) || isBootstrappedAdmin());
+        allow create: if isValidId(userId)
+          && isValidId(resultId)
+          && isOwner(userId)
+          && isValidTestResult(incoming(), userId, resultId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && isUserNotSuspended(userId);
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(resultId) && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    // Collection group authorization for Admin Panel real-time analytics & user history
+    match /{path=**}/testResults/{resultId} {
+      allow get: if isValidId(resultId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+    }
+
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(uid)
+        && isAdmin()
+        && isValidAdminRole(incoming(), uid)
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(uid) && isAdmin() && uid != request.auth.uid;
+    }
+
+    match /activityEvents/{eventId} {
+      allow get: if isValidId(eventId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(eventId)
+        && isSignedIn()
+        && isValidActivityEvent(incoming(), eventId)
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && isUserNotSuspended(request.auth.uid);
+      allow update: if false;
+      allow delete: if isValidId(eventId) && isAdmin();
+    }
+
+    match /auditLogs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(logId)
+        && isAdmin()
+        && isValidAuditLog(incoming(), logId)
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    match /adminSettings/{settingId} {
+      allow get: if isValidId(settingId) && isAdmin();
+      allow list: if isBootstrappedAdmin();
+      allow create, update: if isValidId(settingId)
+        && settingId == 'platform'
+        && isAdmin()
+        && isValidAdminSettings(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // Zero-PII Weekly Competition Settings (publicly readable config for qualification rules)
+    match /weeklySettings/{settingId} {
+      allow get: if isValidId(settingId) && settingId == 'config';
+      allow list: if isBootstrappedAdmin();
+      allow create, update: if isValidId(settingId)
+        && settingId == 'config'
+        && isAdmin()
+        && isValidWeeklySettings(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // Zero-PII Weekly Competitions & Live Leaderboard Entries
+    match /weeklyCompetitions/{weekId} {
+      allow get: if isValidWeekId(weekId);
+      allow list: if existing().weekId is string;
+      allow create: if isValidWeekId(weekId)
+        && isValidWeeklyCompetition(incoming(), weekId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            isSignedIn()
+            && incoming().status == 'active'
+            && incoming().participantCount == 0
+            && incoming().qualifiedCount == 0
+            && incoming().highestWpm == 0
+            && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            && isUserNotSuspended(request.auth.uid)
+          )
+        );
+      allow update: if isValidWeekId(weekId)
+        && isAdmin()
+        && isValidWeeklyCompetition(incoming(), weekId)
+        && incoming().weekId == existing().weekId
+        && incoming().startAt == existing().startAt
+        && incoming().endAt == existing().endAt
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && existing().status != 'published';
+      allow delete: if isValidWeekId(weekId) && isAdmin() && existing().status != 'published';
+
+      match /entries/{userId} {
+        allow get: if isValidWeekId(weekId) && isValidId(userId);
+        allow list: if isValidWeekId(weekId) && existing().weekId == weekId;
+        allow create, update: if isValidWeekId(weekId)
+          && isValidId(userId)
+          && isValidWeeklyEntry(incoming(), weekId, userId)
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin()
+            || (
+              isOwner(userId)
+              && exists(/databases/$(database)/documents/users/$(userId))
+              && isUserNotSuspended(userId)
+              && exists(/databases/$(database)/documents/weeklyCompetitions/$(weekId))
+              && get(/databases/$(database)/documents/weeklyCompetitions/$(weekId)).data.status == 'active'
+              && exists(/databases/$(database)/documents/users/$(userId)/testResults/$(incoming().bestResultId))
+              && get(/databases/$(database)/documents/users/$(userId)/testResults/$(incoming().bestResultId)).data.wpm == incoming().bestWpm
+              && get(/databases/$(database)/documents/users/$(userId)/testResults/$(incoming().bestResultId)).data.accuracy == incoming().bestAccuracy
+              && (!('sessionType' in get(/databases/$(database)/documents/users/$(userId)/testResults/$(incoming().bestResultId)).data) || get(/databases/$(database)/documents/users/$(userId)/testResults/$(incoming().bestResultId)).data.sessionType == 'test')
+            )
+          );
+        allow delete: if isValidWeekId(weekId) && isValidId(userId) && (isAdmin() || isOwner(userId));
+      }
+    }
+
+    // Official Weekly Winners (Publicly readable ONLY when published by Admin)
+    match /weeklyWinners/{winnerId} {
+      allow get: if isValidId(winnerId) && (isAdmin() || existing().status == 'published');
+      allow list: if isBootstrappedAdmin() || existing().status == 'published';
+      allow create: if isValidId(winnerId)
+        && isAdmin()
+        && isValidWeeklyWinner(incoming(), winnerId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(winnerId)
+        && isAdmin()
+        && existing().status != 'published'
+        && isValidWeeklyWinner(incoming(), winnerId)
+        && incoming().id == existing().id
+        && incoming().weekId == existing().weekId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidId(winnerId) && isAdmin() && existing().status != 'published';
+    }
+
+    // Owner-Isolated In-App Notifications
+    match /userNotifications/{notificationId} {
+      allow get: if isValidId(notificationId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isBootstrappedAdmin() || (isSignedIn() && existing().userId == request.auth.uid);
+      allow create: if isValidId(notificationId)
+        && isAdmin()
+        && isValidUserNotification(incoming(), notificationId)
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(notificationId)
+        && isSignedIn()
+        && existing().userId == request.auth.uid
+        && isValidUserNotification(incoming(), notificationId)
+        && incoming().id == existing().id
+        && incoming().userId == existing().userId
+        && incoming().weekId == existing().weekId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['read', 'readAt']);
+      allow delete: if isValidId(notificationId) && (isAdmin() || (isSignedIn() && existing().userId == request.auth.uid));
+    }
+  }
+}

@@ -1,0 +1,706 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated TypeFlow user profile, goals, RBAC role, status, and aggregated typing statistics.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name shown in the dashboard and admin panel.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Account email address (owner and admin restricted PII).",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Optional HTTPS profile picture URL.",
+          "maxLength": 500
+        },
+        "dailyGoalWpm": {
+          "type": "number",
+          "description": "User's target WPM goal (10 to 250)."
+        },
+        "dailyGoalMinutes": {
+          "type": "number",
+          "description": "User's daily practice target in minutes (5 to 240)."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "admin"],
+          "description": "RBAC role; non-admins are strictly restricted to user.",
+          "maxLength": 16
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "inactive", "suspended"],
+          "description": "Account lifecycle status managed by activity and admins.",
+          "maxLength": 16
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest login."
+        },
+        "lastActiveAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest typing or account activity."
+        },
+        "totalTests": {
+          "type": "number",
+          "description": "Aggregated count of completed typing tests."
+        },
+        "totalPracticeSessions": {
+          "type": "number",
+          "description": "Aggregated count of completed practice and lesson drills."
+        },
+        "totalPracticeSeconds": {
+          "type": "number",
+          "description": "Total accumulated typing seconds across tests and practice."
+        },
+        "avgWpm": {
+          "type": "number",
+          "description": "Rolling average net WPM."
+        },
+        "bestWpm": {
+          "type": "number",
+          "description": "Highest achieved net WPM."
+        },
+        "avgAccuracy": {
+          "type": "number",
+          "description": "Rolling average accuracy percentage."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": ["uid", "name", "email", "dailyGoalWpm", "dailyGoalMinutes", "createdAt", "updatedAt"]
+    },
+    "TestResult": {
+      "title": "TestResult",
+      "description": "Completed typing test or practice result belonging to an authenticated user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Result document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["words", "sentences", "paragraphs", "punctuation", "numbers", "custom"],
+          "maxLength": 32
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced", "expert"],
+          "maxLength": 32
+        },
+        "sessionType": {
+          "type": "string",
+          "enum": ["test", "practice"],
+          "description": "Distinguishes timed/text typing tests from guided practice or lesson sessions.",
+          "maxLength": 16
+        },
+        "exerciseTitle": {
+          "type": "string",
+          "description": "Optional practice or lesson title.",
+          "maxLength": 120
+        },
+        "weekId": {
+          "type": "string",
+          "description": "Competition ISO week ID (YYYY-Www).",
+          "maxLength": 16
+        },
+        "validated": {
+          "type": "boolean",
+          "description": "Whether server validation confirmed competition eligibility."
+        },
+        "durationSeconds": {
+          "type": "number"
+        },
+        "elapsedSeconds": {
+          "type": "number"
+        },
+        "wpm": {
+          "type": "number"
+        },
+        "rawWpm": {
+          "type": "number"
+        },
+        "accuracy": {
+          "type": "number"
+        },
+        "correctChars": {
+          "type": "number"
+        },
+        "incorrectChars": {
+          "type": "number"
+        },
+        "totalChars": {
+          "type": "number"
+        },
+        "consistency": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the test was recorded."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "mode",
+        "difficulty",
+        "durationSeconds",
+        "elapsedSeconds",
+        "wpm",
+        "rawWpm",
+        "accuracy",
+        "correctChars",
+        "incorrectChars",
+        "totalChars",
+        "consistency",
+        "createdAt"
+      ]
+    },
+    "AdminRoleRecord": {
+      "title": "AdminRoleRecord",
+      "description": "Trusted admin grant registry checked by Firestore security rules.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "grantedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedByEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "name", "grantedByUid", "grantedByEmail", "createdAt"]
+    },
+    "ActivityEvent": {
+      "title": "ActivityEvent",
+      "description": "Real-time user registration, login, and typing completion events for admin monitoring.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "userEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "eventType": {
+          "type": "string",
+          "enum": ["register", "login", "test_completed", "practice_completed", "profile_updated"],
+          "maxLength": 32
+        },
+        "wpm": {
+          "type": "number"
+        },
+        "accuracy": {
+          "type": "number"
+        },
+        "mode": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "exerciseTitle": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "userName", "userEmail", "eventType", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative audit trail recording moderation, deletions, weekly rewards approvals, and configuration updates.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "adminUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "adminEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "user_suspended",
+            "user_reactivated",
+            "user_deleted",
+            "role_updated",
+            "settings_updated",
+            "report_exported",
+            "weekly_settings_updated",
+            "weekly_winners_calculated",
+            "weekly_winners_approved",
+            "weekly_winners_rejected",
+            "weekly_winners_published"
+          ],
+          "maxLength": 40
+        },
+        "targetUserId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "targetEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "details": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 320
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "adminUid", "adminEmail", "action", "details", "createdAt"]
+    },
+    "AdminSettings": {
+      "title": "AdminSettings",
+      "description": "Configurable platform thresholds and admin settings.",
+      "type": "object",
+      "properties": {
+        "inactivityThresholdDays": { "type": "number" },
+        "liveOnlineWindowMinutes": { "type": "number" },
+        "allowNewRegistrations": { "type": "boolean" },
+        "maintenanceBanner": { "type": "string", "maxLength": 240 },
+        "defaultGoalWpm": { "type": "number" },
+        "defaultGoalMinutes": { "type": "number" },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "inactivityThresholdDays",
+        "liveOnlineWindowMinutes",
+        "allowNewRegistrations",
+        "maintenanceBanner",
+        "defaultGoalWpm",
+        "defaultGoalMinutes",
+        "updatedByUid",
+        "updatedByEmail",
+        "updatedAt"
+      ]
+    },
+    "WeeklyRewardsSettings": {
+      "title": "WeeklyRewardsSettings",
+      "description": "Publicly readable, admin-managed weekly competition schedule, qualification thresholds, and prize configuration.",
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "timezone": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "minAccuracy": { "type": "number" },
+        "minTests": { "type": "number" },
+        "minWpm": { "type": "number" },
+        "prize1Title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "prize1Description": { "type": "string", "maxLength": 240 },
+        "prize2Title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "prize2Description": { "type": "string", "maxLength": 240 },
+        "prize3Title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "prize3Description": { "type": "string", "maxLength": 240 },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "enabled",
+        "timezone",
+        "minAccuracy",
+        "minTests",
+        "minWpm",
+        "prize1Title",
+        "prize1Description",
+        "prize2Title",
+        "prize2Description",
+        "prize3Title",
+        "prize3Description",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "WeeklyCompetition": {
+      "title": "WeeklyCompetition",
+      "description": "Weekly competition cycle document (Monday 00:00 to Sunday 23:59) with frozen prize snapshots and approval workflow state.",
+      "type": "object",
+      "properties": {
+        "weekId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 16,
+          "pattern": "^[0-9]{4}-W[0-9]{2}$"
+        },
+        "weekLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "timezone": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "startAt": { "type": "string", "format": "date-time" },
+        "endAt": { "type": "string", "format": "date-time" },
+        "status": {
+          "type": "string",
+          "enum": ["active", "pending_approval", "approved", "published", "rejected", "disabled"],
+          "maxLength": 24
+        },
+        "minAccuracy": { "type": "number" },
+        "minTests": { "type": "number" },
+        "minWpm": { "type": "number" },
+        "prize1Title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "prize1Description": { "type": "string", "maxLength": 240 },
+        "prize2Title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "prize2Description": { "type": "string", "maxLength": 240 },
+        "prize3Title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "prize3Description": { "type": "string", "maxLength": 240 },
+        "participantCount": { "type": "number" },
+        "qualifiedCount": { "type": "number" },
+        "highestWpm": { "type": "number" },
+        "leaderUid": { "type": "string", "maxLength": 128 },
+        "leaderName": { "type": "string", "maxLength": 80 },
+        "rejectionReason": { "type": "string", "maxLength": 240 },
+        "approvedByUid": { "type": "string", "maxLength": 128 },
+        "publishedByUid": { "type": "string", "maxLength": 128 },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "weekId",
+        "weekLabel",
+        "timezone",
+        "startAt",
+        "endAt",
+        "status",
+        "minAccuracy",
+        "minTests",
+        "minWpm",
+        "prize1Title",
+        "prize1Description",
+        "prize2Title",
+        "prize2Description",
+        "prize3Title",
+        "prize3Description",
+        "participantCount",
+        "qualifiedCount",
+        "highestWpm",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WeeklyEntry": {
+      "title": "WeeklyEntry",
+      "description": "Zero-PII validated user best performance entry inside a weekly competition.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "weekId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 16,
+          "pattern": "^[0-9]{4}-W[0-9]{2}$"
+        },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "bestWpm": { "type": "number" },
+        "bestAccuracy": { "type": "number" },
+        "bestRawWpm": { "type": "number" },
+        "bestConsistency": { "type": "number" },
+        "bestResultId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "achievedAt": { "type": "string", "format": "date-time" },
+        "validTestsCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "weekId",
+        "displayName",
+        "bestWpm",
+        "bestAccuracy",
+        "bestRawWpm",
+        "bestConsistency",
+        "bestResultId",
+        "achievedAt",
+        "validTestsCount",
+        "updatedAt"
+      ]
+    },
+    "WeeklyWinner": {
+      "title": "WeeklyWinner",
+      "description": "Official Top 3 winner record for a weekly competition; publicly visible only when status is published.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "weekId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 16,
+          "pattern": "^[0-9]{4}-W[0-9]{2}$"
+        },
+        "weekLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "startAt": { "type": "string", "format": "date-time" },
+        "endAt": { "type": "string", "format": "date-time" },
+        "rank": { "type": "number" },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "wpm": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "totalTests": { "type": "number" },
+        "prizeTitle": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "prizeDescription": { "type": "string", "maxLength": 240 },
+        "achievedAt": { "type": "string", "format": "date-time" },
+        "status": {
+          "type": "string",
+          "enum": ["pending_approval", "approved", "published", "rejected"],
+          "maxLength": 24
+        },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "weekId",
+        "weekLabel",
+        "startAt",
+        "endAt",
+        "rank",
+        "userId",
+        "displayName",
+        "wpm",
+        "accuracy",
+        "totalTests",
+        "prizeTitle",
+        "prizeDescription",
+        "achievedAt",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Owner-isolated in-app winner prize notification.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "weekId": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 16,
+          "pattern": "^[0-9]{4}-W[0-9]{2}$"
+        },
+        "weekLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rank": { "type": "number" },
+        "prizeTitle": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "prizeDescription": { "type": "string", "maxLength": 240 },
+        "wpm": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 360 },
+        "linkPath": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "readAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "weekId",
+        "weekLabel",
+        "rank",
+        "prizeTitle",
+        "prizeDescription",
+        "wpm",
+        "accuracy",
+        "title",
+        "message",
+        "linkPath",
+        "read",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profiles, goals, status, and typing aggregates; readable and manageable by admins."
+    },
+    "/users/{userId}/testResults/{resultId}": {
+      "schema": { "$ref": "#/entities/TestResult" },
+      "description": "Subcollection of completed typing tests and practice drills owned by the parent user."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRoleRecord" },
+      "description": "Trusted administrator grant records."
+    },
+    "/activityEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/ActivityEvent" },
+      "description": "Real-time user registration, login, and typing completion event stream."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin audit log."
+    },
+    "/adminSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/AdminSettings" },
+      "description": "Admin dashboard thresholds and platform configuration."
+    },
+    "/weeklySettings/{settingId}": {
+      "schema": { "$ref": "#/entities/WeeklyRewardsSettings" },
+      "description": "Weekly competition schedule, rules, and prize definitions."
+    },
+    "/weeklyCompetitions/{weekId}": {
+      "schema": { "$ref": "#/entities/WeeklyCompetition" },
+      "description": "Weekly competition periods and approval/publication states."
+    },
+    "/weeklyCompetitions/{weekId}/entries/{userId}": {
+      "schema": { "$ref": "#/entities/WeeklyEntry" },
+      "description": "Zero-PII verified user leaderboard entries for each competition week."
+    },
+    "/weeklyWinners/{winnerId}": {
+      "schema": { "$ref": "#/entities/WeeklyWinner" },
+      "description": "Top 3 weekly winner records; readable by public only once status is published."
+    },
+    "/userNotifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Owner-isolated winner prize notifications and read history."
+    }
+  }
+}

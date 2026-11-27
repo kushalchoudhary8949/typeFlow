@@ -1,0 +1,245 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-bg-primary: #323437;
+  --color-bg-surface: #2c2e31;
+  --color-bg-elevated: #26282b;
+  --color-border-subtle: #3d4044;
+  --color-text-primary: #d1d0c5;
+  --color-text-secondary: #9ea0a6;
+  --color-text-muted: #646669;
+  --color-accent: #e2b714;
+  --color-error: #ca4754;
+  --color-success: #7ec699;
+}
+
+@layer base {
+  html {
+    background-color: #323437;
+    color: #d1d0c5;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  /* Focus ring for keyboard accessibility */
+  :focus-visible {
+    outline: 2px solid #e2b714;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes caretBlink {
+  0%, 48% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.caret-blink {
+  animation: caretBlink 1.05s infinite;
+}
+
+.caret-smooth {
+  transition: transform 85ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  will-change: transform;
+  box-shadow: 0 0 10px rgba(226, 183, 20, 0.55);
+}
+
+.prompt-scroll-smooth {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ch-token {
+  color: #646669;
+  transition: color 45ms ease-out;
+}
+
+.ch-token.ch-lit {
+  color: #d1d0c5;
+}
+
+/* Per-character error: the specific wrong character turns red */
+.ch-token.ch-err {
+  color: #ca4754;
+}
+
+/* Red underline on words the user moved past without correcting */
+.word-wrong.word-passed {
+  text-decoration: underline;
+  text-decoration-color: #ca4754;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+  text-decoration-skip-ink: none;
+}
+
+/* Monkeytype typing state: smooth fade-out of distractions */
+.zen-fade-out {
+  transition: opacity 250ms ease;
+}
+
+html.typing-focused .zen-fade-out {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+html.typing-focused .btn-yellow-pulse,
+html.typing-focused .btn-yellow-pulse::after,
+html.typing-focused .celebrate-float,
+html.typing-focused .champion-glow::after {
+  animation-play-state: paused !important;
+}
+
+@keyframes yellowBtnScale {
+  0%, 42%, 100% {
+    transform: scale(1);
+  }
+  70% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes yellowBtnGlow {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.btn-yellow-pulse {
+  position: relative;
+  isolation: isolate;
+  will-change: transform;
+  animation: yellowBtnScale 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transition: background-color 150ms ease, filter 150ms ease, transform 150ms ease;
+}
+
+.btn-yellow-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+  box-shadow: 0 0 18px 2px rgba(226, 183, 20, 0.48);
+  will-change: opacity;
+  animation: yellowBtnGlow 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.btn-yellow-pulse:hover {
+  animation-play-state: paused;
+  transform: scale(1.03);
+  background-color: #f4cc2f;
+  filter: brightness(1.06);
+}
+
+.btn-yellow-pulse:active {
+  transform: scale(0.98);
+}
+
+.btn-yellow-pulse:disabled {
+  animation: none;
+}
+
+.btn-yellow-pulse:disabled::after {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes celebrateFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(-4px) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes championBorderGlow {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.celebrate-float {
+  will-change: transform, opacity;
+  animation: celebrateFloat 3s ease-in-out infinite;
+}
+
+.champion-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.champion-glow::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+  box-shadow: 0 0 24px 1px rgba(226, 183, 20, 0.28);
+  will-change: opacity;
+  animation: championBorderGlow 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret-blink {
+    animation: none;
+    opacity: 1;
+  }
+  .caret-smooth {
+    transition: none;
+  }
+  .prompt-scroll-smooth {
+    transition: none;
+  }
+  .ch-token {
+    transition: none;
+  }
+  .btn-yellow-pulse {
+    animation: none;
+    transform: none;
+  }
+  .btn-yellow-pulse::after {
+    animation: none;
+    opacity: 0.35;
+  }
+  .celebrate-float {
+    animation: none;
+    transform: none;
+  }
+  .champion-glow::after {
+    animation: none;
+    opacity: 0.35;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
