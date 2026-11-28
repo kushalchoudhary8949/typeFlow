@@ -65,8 +65,8 @@ export function DashboardPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <SeoHead
-        title="Typing Progress Dashboard – TypeFlow"
-        description="Track your personal best WPM, accuracy trends, daily practice streak, goals, and test history on TypeFlow."
+        title="Typing Progress Dashboard – HorseTyping"
+        description="Track your personal best WPM, accuracy trends, daily practice streak, goals, and test history on HorseTyping."
         canonicalPath="/dashboard"
       />
 
@@ -163,7 +163,7 @@ export function DashboardPage() {
               role="alert"
               className="rounded-xl border border-[#ca4754]/60 bg-[#ca4754]/10 p-4 text-xs text-[#f28b95]"
             >
-              <strong className="font-semibold text-[#ffd6da]">Account Suspended:</strong> Your TypeFlow account has been suspended by an administrator. New test submissions and profile updates are disabled while suspended.
+              <strong className="font-semibold text-[#ffd6da]">Account Suspended:</strong> Your HorseTyping account has been suspended by an administrator. New test submissions and profile updates are disabled while suspended.
             </div>
           )}
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#3d4044] pb-6">
@@ -442,7 +442,7 @@ export function DashboardPage() {
           <section className="rounded-xl border border-[#ca4754]/40 bg-[#2c2e31] p-6">
             <h2 className="text-base font-semibold text-[#d1d0c5]">Account Deletion</h2>
             <p className="mt-1 text-xs text-[#9ea0a6]">
-              Permanently remove your TypeFlow profile, Cloud Firestore typing history, and Firebase Authentication account.
+              Permanently remove your HorseTyping profile, Cloud Firestore typing history, and Firebase Authentication account.
             </p>
             {deleteError && <p className="mt-2 text-xs text-[#ca4754]">{deleteError}</p>}
             {!confirmDelete ? (

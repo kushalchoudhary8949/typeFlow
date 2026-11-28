@@ -6,23 +6,23 @@ export function AboutPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <SeoHead
-        title="About Us – TypeFlow"
-        description="Learn why TypeFlow was built, our approach to typing education, and our commitment to free, distraction-free keyboard practice."
+        title="About Us – HorseTyping"
+        description="Learn why HorseTyping was built, our approach to typing education, and our commitment to free, distraction-free keyboard practice."
         canonicalPath="/about"
       />
 
       <Breadcrumbs items={[{ label: 'About Us' }]} />
 
-      <h1 className="text-3xl font-bold text-[#d1d0c5]">About TypeFlow</h1>
+      <h1 className="text-3xl font-bold text-[#d1d0c5]">About HorseTyping</h1>
       <p className="mt-4 text-base leading-relaxed text-[#9ea0a6]">
-        TypeFlow is a free online typing practice and speed measurement platform built for students, software developers, writers, and professionals who want to build faster, more accurate keyboard fluency without cluttered interfaces or paywalls.
+        HorseTyping is a free online typing practice and speed measurement platform built for students, software developers, writers, and professionals who want to build faster, more accurate keyboard fluency without cluttered interfaces or paywalls.
       </p>
 
       <div className="mt-8 space-y-8 text-[15px] leading-7 text-[#d1d0c5]/90">
         <section>
-          <h2 className="text-xl font-bold text-[#d1d0c5]">Why TypeFlow Was Created</h2>
+          <h2 className="text-xl font-bold text-[#d1d0c5]">Why HorseTyping Was Created</h2>
           <p className="mt-2.5">
-            Many typing websites either bury the practice box beneath distracting popups and arcade gimmicks, or measure speed without teaching learners how to fix the underlying mistakes holding them back. TypeFlow was created to unite a clean, keyboard-first testing studio with practical lessons, targeted drills, and clear educational guides in one place.
+            Many typing websites either bury the practice box beneath distracting popups and arcade gimmicks, or measure speed without teaching learners how to fix the underlying mistakes holding them back. HorseTyping was created to unite a clean, keyboard-first testing studio with practical lessons, targeted drills, and clear educational guides in one place.
           </p>
         </section>
 
@@ -34,7 +34,7 @@ export function AboutPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-[#d1d0c5]">Who Benefits from TypeFlow</h2>
+          <h2 className="text-xl font-bold text-[#d1d0c5]">Who Benefits from HorseTyping</h2>
           <ul className="mt-2.5 list-disc space-y-2 pl-5">
             <li>
               <strong className="text-[#d1d0c5]">Beginners & Students:</strong> Build foundational home-row placement, reduce exam and note-taking fatigue, and track measurable weekly progress.
@@ -51,14 +51,14 @@ export function AboutPage() {
         <section>
           <h2 className="text-xl font-bold text-[#d1d0c5]">Our Approach to Typing Education</h2>
           <p className="mt-2.5">
-            TypeFlow prioritizes accuracy and steady rhythm before raw burst speed. Every timer, calculator, and practice runner uses standard five-character word formulas and keystroke-level error tracking so you see genuine performance rather than inflated numbers.
+            HorseTyping prioritizes accuracy and steady rhythm before raw burst speed. Every timer, calculator, and practice runner uses standard five-character word formulas and keystroke-level error tracking so you see genuine performance rather than inflated numbers.
           </p>
         </section>
 
         <section>
           <h2 className="text-xl font-bold text-[#d1d0c5]">Free & Accessible Access</h2>
           <p className="mt-2.5">
-            All typing tests, practice tracks, calculators, and articles on TypeFlow are free to use without mandatory registration. Optional accounts exist strictly for users who wish to save progress across sessions and manage personal daily goals.
+            All typing tests, practice tracks, calculators, and articles on HorseTyping are free to use without mandatory registration. Optional accounts exist strictly for users who wish to save progress across sessions and manage personal daily goals.
           </p>
         </section>
       </div>

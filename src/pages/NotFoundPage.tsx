@@ -5,8 +5,8 @@ export function NotFoundPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
       <SeoHead
-        title="Page Not Found (404) – TypeFlow"
-        description="The page you requested could not be found on TypeFlow."
+        title="Page Not Found (404) – HorseTyping"
+        description="The page you requested could not be found on HorseTyping."
         canonicalPath="/404"
       />
       <p className="font-mono text-sm font-semibold text-[#e2b714]">404</p>

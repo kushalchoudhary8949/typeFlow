@@ -97,7 +97,7 @@ export function AdminReportsSection({
                 onClick={() =>
                   triggerDownload(
                     buildUsersCsv(filteredUsers),
-                    `typeflow-users-report-${datePreset}.csv`,
+                    `horsetyping-users-report-${datePreset}.csv`,
                     `User Report (${datePreset})`,
                     filteredUsers.length
                   )
@@ -143,7 +143,7 @@ export function AdminReportsSection({
                 onClick={() =>
                   triggerDownload(
                     buildTestReportCsv(filteredResults, usersById),
-                    `typeflow-typing-logs-${datePreset}.csv`,
+                    `horsetyping-typing-logs-${datePreset}.csv`,
                     `Typing Logs Report (${datePreset})`,
                     filteredResults.length
                   )

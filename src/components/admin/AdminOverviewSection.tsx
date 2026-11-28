@@ -293,7 +293,7 @@ export function AdminOverviewSection({
 
           {recentUsers.length === 0 ? (
             <p className="rounded-lg border border-dashed border-slate-200 p-6 text-center text-xs text-slate-500 dark:border-[#3d4044] dark:text-[#646669]">
-              No registered users found in Firestore yet. New TypeFlow sign-ups appear here automatically.
+              No registered users found in Firestore yet. New HorseTyping sign-ups appear here automatically.
             </p>
           ) : (
             <div className="overflow-x-auto">

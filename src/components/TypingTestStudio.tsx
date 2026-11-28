@@ -233,7 +233,7 @@ export function TypingTestStudio({
   const [mode, setMode] = useState<TextMode>(initialMode);
   const [customTextDraft, setCustomTextDraft] = useState<string>(
     initialCustomText ||
-      'TypeFlow helps you build steady muscle memory through deliberate daily practice and clean accuracy feedback.'
+      'HorseTyping helps you build steady muscle memory through deliberate daily practice and clean accuracy feedback.'
   );
 
   const [targetText, setTargetText] = useState<string>(() =>
@@ -243,7 +243,7 @@ export function TypingTestStudio({
       wordCount: initialDuration >= 60 ? 110 : 75,
       customText:
         initialCustomText ||
-        'TypeFlow helps you build steady muscle memory through deliberate daily practice and clean accuracy feedback.',
+        'HorseTyping helps you build steady muscle memory through deliberate daily practice and clean accuracy feedback.',
     })
   );
   const [status, setStatus] = useState<'idle' | 'running' | 'finished'>('idle');
@@ -945,11 +945,11 @@ export function TypingTestStudio({
               : 'rounded-xl border border-[#3d4044] bg-[#2c2e31]/60 px-4 py-5 sm:px-6 sm:py-8'
           }
         >
-          {/* Top subtle bar during typing: TypeFlow branding & mode info */}
+          {/* Top subtle bar during typing: HorseTyping branding & mode info */}
           {isZenFocus ? (
             <div className="mx-auto flex w-full max-w-[1040px] items-center justify-between text-xs text-[#646669] select-none">
               <div className="flex items-center gap-2">
-                <span className="font-semibold text-[#9ea0a6]">TypeFlow</span>
+                <span className="font-semibold text-[#9ea0a6]">HorseTyping</span>
                 <span>·</span>
                 <span className="capitalize">{mode}</span>
                 <span>·</span>

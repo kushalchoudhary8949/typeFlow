@@ -670,7 +670,7 @@ export function computeWeeklyStandings(params: {
     for (const [uid, bucket] of userBuckets.entries()) {
       const user = usersById.get(uid);
       const fallback = params.fallbackEntries?.find((e) => e.uid === uid);
-      const displayName = user?.name || fallback?.displayName || 'TypeFlow Typist';
+      const displayName = user?.name || fallback?.displayName || 'HorseTyping Typist';
       const avatarUrl = sanitizeAvatarUrl(fallback?.avatarUrl);
 
       const candidates =
@@ -745,7 +745,7 @@ export function computeWeeklyStandings(params: {
       allRows.push({
         rank: null,
         uid: entry.uid,
-        displayName: entry.displayName || 'TypeFlow Typist',
+        displayName: entry.displayName || 'HorseTyping Typist',
         avatarUrl: sanitizeAvatarUrl(entry.avatarUrl),
         bestWpm: entry.bestWpm,
         bestAccuracy: entry.bestAccuracy,

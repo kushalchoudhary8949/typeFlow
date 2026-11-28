@@ -46,7 +46,7 @@ export function AdUnit({
   useEffect(() => {
     if (!canRenderAdScript) return;
 
-    const scriptId = 'typeflow-adsense-script';
+    const scriptId = 'horsetyping-adsense-script';
     if (!document.getElementById(scriptId)) {
       const script = document.createElement('script');
       script.id = scriptId;

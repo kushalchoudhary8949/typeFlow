@@ -46,7 +46,7 @@ export function AdminAnalyticsSection({
             Platform Typing & Growth Analytics
           </h2>
           <p className="text-xs text-slate-500 dark:text-[#9ea0a6]">
-            Live metrics aggregated directly from registered TypeFlow accounts and typing records
+            Live metrics aggregated directly from registered HorseTyping accounts and typing records
           </p>
         </div>
 

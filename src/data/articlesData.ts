@@ -93,7 +93,7 @@ export const ARTICLES: ArticleItem[] = [
         heading: 'The Standard Five-Character Word Formula',
         paragraphs: [
           'Across professional typing benchmarks, one standardized "word" equals exactly five characters—including letters, spaces, and punctuation marks. That standardization ensures a 60 WPM score on technical prose can be compared fairly against a 60 WPM score on short everyday words.',
-          'The core formulas used by TypeFlow and standard typing tests are straightforward:',
+          'The core formulas used by HorseTyping and standard typing tests are straightforward:',
         ],
         bullets: [
           'Gross (Raw) WPM = (Total Typed Characters ÷ 5) ÷ Elapsed Minutes',
@@ -364,7 +364,7 @@ export const ARTICLES: ArticleItem[] = [
         heading: 'Minutes 9–15: Timed Benchmark & Endurance Finish',
         paragraphs: [
           'Run two 60-second tests at your target pace to measure net WPM, accuracy, and consistency. Finish with one paragraph or sentence mode run prioritizing smooth rhythm over raw speed.',
-          'Record your session metrics or use a TypeFlow account to watch your 7-day average climb steadily over time.',
+          'Record your session metrics or use a HorseTyping account to watch your 7-day average climb steadily over time.',
         ],
       },
     ],
@@ -406,7 +406,7 @@ export const ARTICLES: ArticleItem[] = [
         id: 'practicing-real-syntax',
         heading: 'How to Practice Coding Speed Effectively',
         paragraphs: [
-          'Prose tests alone will not train right-pinky symbol dexterity. Dedicate five minutes three times a week to TypeFlow\'s Developer Practice exercises in JavaScript, Python, HTML/CSS, Java, or SQL.',
+          'Prose tests alone will not train right-pinky symbol dexterity. Dedicate five minutes three times a week to HorseTyping\'s Developer Practice exercises in JavaScript, Python, HTML/CSS, Java, or SQL.',
           'Focus on clean first-try bracket placement rather than relying solely on IDE auto-closing, which still leaves you navigating out of delimiters.',
         ],
       },

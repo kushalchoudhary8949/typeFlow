@@ -31,8 +31,8 @@ export function LessonsPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <SeoHead
-        title="Touch Typing Lessons & Finger Placement Guide – TypeFlow"
-        description="Learn touch typing step by step with TypeFlow's 8 progressive keyboard lessons and interactive QWERTY finger placement map."
+        title="Touch Typing Lessons & Finger Placement Guide – HorseTyping"
+        description="Learn touch typing step by step with HorseTyping's 8 progressive keyboard lessons and interactive QWERTY finger placement map."
         canonicalPath="/lessons"
       />
 

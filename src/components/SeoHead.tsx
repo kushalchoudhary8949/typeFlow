@@ -46,20 +46,20 @@ export function SeoHead({
     }
     link.setAttribute('href', canonicalUrl);
 
-    const existingDynamicLd = document.getElementById('typeflow-dynamic-jsonld');
+    const existingDynamicLd = document.getElementById('horsetyping-dynamic-jsonld');
     if (existingDynamicLd) {
       existingDynamicLd.remove();
     }
     if (jsonLd) {
       const script = document.createElement('script');
-      script.id = 'typeflow-dynamic-jsonld';
+      script.id = 'horsetyping-dynamic-jsonld';
       script.type = 'application/ld+json';
       script.textContent = JSON.stringify(jsonLd);
       document.head.appendChild(script);
     }
 
     return () => {
-      const el = document.getElementById('typeflow-dynamic-jsonld');
+      const el = document.getElementById('horsetyping-dynamic-jsonld');
       if (el) el.remove();
     };
   }, [title, description, canonicalPath, ogType, jsonLd]);

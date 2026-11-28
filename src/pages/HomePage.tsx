@@ -16,10 +16,10 @@ export function HomePage({ isDedicatedTestRoute = false }: { isDedicatedTestRout
       <SeoHead
         title={
           isDedicatedTestRoute
-            ? 'Typing Speed Test (WPM & Accuracy) – TypeFlow'
-            : 'TypeFlow – Free Online Typing Practice & WPM Speed Test'
+            ? 'Typing Speed Test (WPM & Accuracy) – HorseTyping'
+            : 'HorseTyping – Free Online Typing Practice & WPM Speed Test'
         }
-        description="Measure your typing speed in WPM and accuracy with TypeFlow. Practice with words, sentences, paragraphs, punctuation, numbers, and developer exercises."
+        description="Measure your typing speed in WPM and accuracy with HorseTyping. Practice with words, sentences, paragraphs, punctuation, numbers, and developer exercises."
         canonicalPath={isDedicatedTestRoute ? '/test' : '/'}
       />
 

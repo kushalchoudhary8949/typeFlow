@@ -90,7 +90,7 @@ export function AdminUsersSection({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `typeflow-users-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `horsetyping-users-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     void onLogExport('Users Directory', filteredUsers.length);
@@ -210,7 +210,7 @@ export function AdminUsersSection({
         {pagedUsers.length === 0 ? (
           <div className="p-10 text-center text-xs text-slate-500 dark:text-[#9ea0a6]">
             {users.length === 0
-              ? 'No users registered in TypeFlow yet.'
+              ? 'No users registered in HorseTyping yet.'
               : 'No users match the active search or filter criteria.'}
           </div>
         ) : (

@@ -40,7 +40,7 @@ export function Header() {
           className="inline-flex items-center gap-2.5 text-xl font-bold tracking-tight text-[#d1d0c5] transition-colors hover:text-[#e2b714] whitespace-nowrap shrink-0"
         >
           <Keyboard className="h-5 w-5 text-[#e2b714]" aria-hidden="true" />
-          <span>TypeFlow</span>
+          <span>HorseTyping</span>
         </Link>
 
         {/* Zone 2: Primary Navigation Links */}

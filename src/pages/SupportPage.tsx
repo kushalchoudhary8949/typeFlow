@@ -9,7 +9,7 @@ export function SupportPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <SeoHead
-        title="Support & Help Center – TypeFlow"
+        title="Support & Help Center – HorseTyping"
         description="Troubleshooting tips for typing tests, keyboard shortcuts, local history, optional accounts, and Google AdSense configuration."
         canonicalPath="/support"
       />
@@ -18,7 +18,7 @@ export function SupportPage() {
 
       <h1 className="text-3xl font-bold text-[#d1d0c5]">Support & Help Center</h1>
       <p className="mt-3 text-sm leading-relaxed text-[#9ea0a6]">
-        Find quick answers to common technical questions about TypeFlow, keyboard input, progress tracking, and site preferences.
+        Find quick answers to common technical questions about HorseTyping, keyboard input, progress tracking, and site preferences.
       </p>
 
       <div className="mt-8 space-y-6">
@@ -41,7 +41,7 @@ export function SupportPage() {
         <section className="rounded-xl border border-[#3d4044] bg-[#2c2e31] p-6">
           <h2 className="text-lg font-semibold text-[#d1d0c5]">Guest History vs. Optional Accounts</h2>
           <p className="mt-2 text-sm leading-relaxed text-[#9ea0a6]">
-            Guest results are stored in your browser&apos;s <code className="font-mono text-[#d1d0c5]">localStorage</code>. Clearing browser site data removes guest history. Creating an optional TypeFlow account lets you track streaks, personal bests, and weekly charts on the server—and delete your account anytime in{' '}
+            Guest results are stored in your browser&apos;s <code className="font-mono text-[#d1d0c5]">localStorage</code>. Clearing browser site data removes guest history. Creating an optional HorseTyping account lets you track streaks, personal bests, and weekly charts on the server—and delete your account anytime in{' '}
             <Link to="/dashboard" className="text-[#e2b714] underline">
               Dashboard
             </Link>

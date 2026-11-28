@@ -76,8 +76,8 @@ export function ContactPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <SeoHead
-        title="Contact Us – TypeFlow"
-        description="Contact the TypeFlow team with feedback, bug reports, educational suggestions, or privacy inquiries."
+        title="Contact Us – HorseTyping"
+        description="Contact the HorseTyping team with feedback, bug reports, educational suggestions, or privacy inquiries."
         canonicalPath="/contact"
       />
 

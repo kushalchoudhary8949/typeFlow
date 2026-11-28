@@ -56,7 +56,7 @@ export function PracticePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <SeoHead
-        title={`${categoryMeta.title} – TypeFlow Practice`}
+        title={`${categoryMeta.title} – HorseTyping Practice`}
         description={categoryMeta.description}
         canonicalPath={category ? `/practice/${activeCategory}` : '/practice'}
       />

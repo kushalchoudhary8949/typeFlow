@@ -104,7 +104,7 @@ export function useAdminData() {
           const updatedAt = timestampToIso(data.updatedAt, createdAt);
           return {
             uid: d.id,
-            name: String(data.name || 'TypeFlow User'),
+            name: String(data.name || 'HorseTyping User'),
             email: String(data.email || ''),
             avatarUrl: sanitizeAvatarUrl(data.avatarUrl),
             dailyGoalWpm: Number(data.dailyGoalWpm || 60),
@@ -198,7 +198,7 @@ export function useAdminData() {
             return {
               id: d.id,
               userId: String(data.userId || ''),
-              userName: String(data.userName || 'TypeFlow User'),
+              userName: String(data.userName || 'HorseTyping User'),
               userEmail: String(data.userEmail || ''),
               eventType: (data.eventType || 'login') as AdminActivityEvent['eventType'],
               wpm: typeof data.wpm === 'number' ? data.wpm : undefined,
@@ -357,7 +357,7 @@ export function useAdminData() {
               endAt: timestampToIso(data.endAt),
               rank: (rankNum === 2 ? 2 : rankNum === 3 ? 3 : 1) as 1 | 2 | 3,
               userId: String(data.userId || ''),
-              displayName: String(data.displayName || 'TypeFlow User'),
+              displayName: String(data.displayName || 'HorseTyping User'),
               avatarUrl: sanitizeAvatarUrl(data.avatarUrl),
               wpm: Number(data.wpm || 0),
               accuracy: Number(data.accuracy || 0),
@@ -410,7 +410,7 @@ export function useAdminData() {
       const payload: Record<string, unknown> = {
         id: logId,
         adminUid: caller.uid,
-        adminEmail: (caller.email || 'admin@typeflow.example').slice(0, 160),
+        adminEmail: (caller.email || 'admin@horsetyping.tech').slice(0, 160),
         action,
         details: details.slice(0, 320),
         createdAt: serverTimestamp(),
@@ -506,7 +506,7 @@ export function useAdminData() {
             email: user.email,
             name: user.name,
             grantedByUid: caller.uid,
-            grantedByEmail: caller.email || 'admin@typeflow.example',
+            grantedByEmail: caller.email || 'admin@horsetyping.tech',
             createdAt: serverTimestamp(),
           });
         } else {
@@ -540,7 +540,7 @@ export function useAdminData() {
           defaultGoalWpm: Math.max(10, Math.min(250, Math.round(next.defaultGoalWpm))),
           defaultGoalMinutes: Math.max(5, Math.min(240, Math.round(next.defaultGoalMinutes))),
           updatedByUid: caller.uid,
-          updatedByEmail: (caller.email || 'admin@typeflow.example').slice(0, 160),
+          updatedByEmail: (caller.email || 'admin@horsetyping.tech').slice(0, 160),
           updatedAt: serverTimestamp(),
         });
         await writeAuditEntry(
@@ -1064,7 +1064,7 @@ export function useAdminData() {
               prizeDescription: finalPrizeDesc,
               wpm: w.wpm,
               accuracy: w.accuracy,
-              title: `You placed #${w.rank} in TypeFlow Weekly Champions (${weekId})!`.slice(0, 140),
+              title: `You placed #${w.rank} in HorseTyping Weekly Champions (${weekId})!`.slice(0, 140),
               message: `Congratulations ${w.displayName}! You earned ${rankLabelMap[w.rank]} with ${w.wpm} WPM (${w.accuracy}% accuracy) and won ${finalPrizeTitle}.`.slice(
                 0,
                 360

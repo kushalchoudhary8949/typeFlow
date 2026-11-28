@@ -43,7 +43,7 @@ export function CookieConsent() {
         >
           <div className="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs leading-relaxed text-[#d1d0c5] sm:text-sm">
-              TypeFlow uses essential storage for typing preferences and optional cookies for analytics and Google AdSense advertising. Read our{' '}
+              HorseTyping uses essential storage for typing preferences and optional cookies for analytics and Google AdSense advertising. Read our{' '}
               <Link to="/cookie-policy" className="text-[#e2b714] underline underline-offset-2">
                 Cookie Policy
               </Link>

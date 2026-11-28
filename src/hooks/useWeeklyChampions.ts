@@ -137,7 +137,7 @@ export function useWeeklyChampions(): UseWeeklyChampionsResult {
               endAt: timestampToIso(data.endAt),
               rank: (rankNum === 2 ? 2 : rankNum === 3 ? 3 : 1) as 1 | 2 | 3,
               userId: String(data.userId || ''),
-              displayName: String(data.displayName || 'TypeFlow Champion'),
+              displayName: String(data.displayName || 'HorseTyping Champion'),
               avatarUrl: typeof data.avatarUrl === 'string' ? data.avatarUrl : undefined,
               wpm: Number(data.wpm || 0),
               accuracy: Number(data.accuracy || 0),
@@ -177,7 +177,7 @@ export function useWeeklyChampions(): UseWeeklyChampionsResult {
           return {
             uid: String(data.uid || d.id),
             weekId: String(data.weekId || activeWeekWindow.weekId),
-            displayName: String(data.displayName || 'TypeFlow Typist'),
+            displayName: String(data.displayName || 'HorseTyping Typist'),
             avatarUrl: typeof data.avatarUrl === 'string' ? data.avatarUrl : undefined,
             bestWpm: Number(data.bestWpm || 0),
             bestAccuracy: Number(data.bestAccuracy || 0),

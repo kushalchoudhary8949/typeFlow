@@ -25,18 +25,18 @@ export function ArticleDetailPage() {
     description: article.description,
     author: {
       '@type': 'Organization',
-      name: 'TypeFlow',
+      name: 'HorseTyping',
     },
     publisher: {
       '@type': 'Organization',
-      name: 'TypeFlow',
+      name: 'HorseTyping',
     },
   };
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <SeoHead
-        title={`${article.title} – TypeFlow`}
+        title={`${article.title} – HorseTyping`}
         description={article.description}
         canonicalPath={`/articles/${article.slug}`}
         ogType="article"

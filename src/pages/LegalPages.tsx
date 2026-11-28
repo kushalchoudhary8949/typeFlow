@@ -9,8 +9,8 @@ export function PrivacyPolicyPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <SeoHead
-        title="Privacy Policy – TypeFlow"
-        description="TypeFlow Privacy Policy explaining information collected, local storage, optional account data, Google AdSense advertising cookies, and user rights."
+        title="Privacy Policy – HorseTyping"
+        description="HorseTyping Privacy Policy explaining information collected, local storage, optional account data, Google AdSense advertising cookies, and user rights."
         canonicalPath="/privacy-policy"
       />
       <Breadcrumbs items={[{ label: 'Privacy Policy' }]} />
@@ -22,7 +22,7 @@ export function PrivacyPolicyPage() {
         <section>
           <h2 className="text-lg font-bold text-[#d1d0c5]">1. Overview</h2>
           <p className="mt-2">
-            TypeFlow respects your privacy and aims to be transparent about what data is stored in your browser, what data is transmitted when you use optional features, and how advertising partners such as Google AdSense operate once enabled.
+            HorseTyping respects your privacy and aims to be transparent about what data is stored in your browser, what data is transmitted when you use optional features, and how advertising partners such as Google AdSense operate once enabled.
           </p>
         </section>
 
@@ -30,10 +30,10 @@ export function PrivacyPolicyPage() {
           <h2 className="text-lg font-bold text-[#d1d0c5]">2. Information We Collect</h2>
           <ul className="mt-2 list-disc space-y-2 pl-5">
             <li>
-              <strong className="text-[#d1d0c5]">Guest Preferences & Local History:</strong> When you use TypeFlow without an account, your shortcut preferences, cookie consent status, and recent typing test scores are stored locally in your browser&apos;s <code className="font-mono text-[#d1d0c5]">localStorage</code>.
+              <strong className="text-[#d1d0c5]">Guest Preferences & Local History:</strong> When you use HorseTyping without an account, your shortcut preferences, cookie consent status, and recent typing test scores are stored locally in your browser&apos;s <code className="font-mono text-[#d1d0c5]">localStorage</code>.
             </li>
             <li>
-              <strong className="text-[#d1d0c5]">Optional Account Data (Firebase):</strong> If you choose to sign in using Google via Firebase Authentication, TypeFlow stores your Firebase user ID, display name, email address, personal WPM/time goals, and typing test results you complete while signed in inside Google Cloud Firestore.
+              <strong className="text-[#d1d0c5]">Optional Account Data (Firebase):</strong> If you choose to sign in using Google via Firebase Authentication, HorseTyping stores your Firebase user ID, display name, email address, personal WPM/time goals, and typing test results you complete while signed in inside Google Cloud Firestore.
             </li>
             <li>
               <strong className="text-[#d1d0c5]">Contact Form Submissions:</strong> When you submit the Contact Us form, we collect your name, email address, subject, message, and submission timestamp so we can respond to your inquiry.
@@ -72,7 +72,7 @@ export function PrivacyPolicyPage() {
             When Google AdSense is configured and advertising cookies are permitted, third-party vendors, including Google, use cookies or similar technologies to serve ads based on a user&apos;s prior visits to this website or other websites.
           </p>
           <p className="mt-2">
-            Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visit to TypeFlow and/or other sites on the Internet. Users may opt out of personalized advertising by visiting Google&apos;s{' '}
+            Google&apos;s use of advertising cookies enables it and its partners to serve ads to users based on their visit to HorseTyping and/or other sites on the Internet. Users may opt out of personalized advertising by visiting Google&apos;s{' '}
             <a
               href="https://adssettings.google.com"
               target="_blank"
@@ -81,7 +81,7 @@ export function PrivacyPolicyPage() {
             >
               Ads Settings
             </a>{' '}
-            or by rejecting advertising cookies in TypeFlow&apos;s Cookie Settings dialog. Additional information on how Google uses information from sites that use its services is available at{' '}
+            or by rejecting advertising cookies in HorseTyping&apos;s Cookie Settings dialog. Additional information on how Google uses information from sites that use its services is available at{' '}
             <a
               href="https://policies.google.com/technologies/partner-sites"
               target="_blank"
@@ -97,7 +97,7 @@ export function PrivacyPolicyPage() {
         <section>
           <h2 className="text-lg font-bold text-[#d1d0c5]">6. Data Sharing, Retention & Account Deletion</h2>
           <p className="mt-2">
-            TypeFlow does not sell your personal account details or typing history. Account records and saved typing results remain stored until you delete your account. You can permanently delete your account and all associated test history directly from your{' '}
+            HorseTyping does not sell your personal account details or typing history. Account records and saved typing results remain stored until you delete your account. You can permanently delete your account and all associated test history directly from your{' '}
             <Link to="/dashboard" className="text-[#e2b714] underline">
               Dashboard
             </Link>{' '}
@@ -130,8 +130,8 @@ export function TermsPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <SeoHead
-        title="Terms and Conditions – TypeFlow"
-        description="Terms and Conditions governing acceptable use, intellectual property, optional accounts, and service availability on TypeFlow."
+        title="Terms and Conditions – HorseTyping"
+        description="Terms and Conditions governing acceptable use, intellectual property, optional accounts, and service availability on HorseTyping."
         canonicalPath="/terms-and-conditions"
       />
       <Breadcrumbs items={[{ label: 'Terms and Conditions' }]} />
@@ -143,21 +143,21 @@ export function TermsPage() {
         <section>
           <h2 className="text-lg font-bold text-[#d1d0c5]">1. Acceptance of Terms</h2>
           <p className="mt-2">
-            By accessing or using TypeFlow, you agree to comply with these Terms and Conditions. If you do not agree with any part of these terms, please discontinue use of the website.
+            By accessing or using HorseTyping, you agree to comply with these Terms and Conditions. If you do not agree with any part of these terms, please discontinue use of the website.
           </p>
         </section>
 
         <section>
           <h2 className="text-lg font-bold text-[#d1d0c5]">2. Website Usage & Acceptable Use</h2>
           <p className="mt-2">
-            TypeFlow is provided for personal, educational, and professional typing practice. You agree not to automate test submissions, generate artificial traffic or ad impressions, scrape content excessively, attempt unauthorized access to backend APIs, or disrupt the platform for other users.
+            HorseTyping is provided for personal, educational, and professional typing practice. You agree not to automate test submissions, generate artificial traffic or ad impressions, scrape content excessively, attempt unauthorized access to backend APIs, or disrupt the platform for other users.
           </p>
         </section>
 
         <section>
           <h2 className="text-lg font-bold text-[#d1d0c5]">3. Intellectual Property</h2>
           <p className="mt-2">
-            All original articles, practice exercises, interface design, and software code on TypeFlow belong to TypeFlow or its respective contributors and may not be republished commercially as a competing service without written permission.
+            All original articles, practice exercises, interface design, and software code on HorseTyping belong to HorseTyping or its respective contributors and may not be republished commercially as a competing service without written permission.
           </p>
         </section>
 
@@ -171,7 +171,7 @@ export function TermsPage() {
         <section>
           <h2 className="text-lg font-bold text-[#d1d0c5]">5. Service Availability & Limitation of Liability</h2>
           <p className="mt-2">
-            TypeFlow is offered on an "as-is" and "as-available" basis without warranties of uninterrupted uptime. To the fullest extent permitted by law, TypeFlow is not liable for indirect or incidental damages arising from use of the site or temporary data loss.
+            HorseTyping is offered on an "as-is" and "as-available" basis without warranties of uninterrupted uptime. To the fullest extent permitted by law, HorseTyping is not liable for indirect or incidental damages arising from use of the site or temporary data loss.
           </p>
         </section>
 
@@ -196,8 +196,8 @@ export function CookiePolicyPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <SeoHead
-        title="Cookie Policy – TypeFlow"
-        description="Understand how TypeFlow uses browser storage and optional cookies for analytics and Google AdSense, and manage your consent preferences."
+        title="Cookie Policy – HorseTyping"
+        description="Understand how HorseTyping uses browser storage and optional cookies for analytics and Google AdSense, and manage your consent preferences."
         canonicalPath="/cookie-policy"
       />
       <Breadcrumbs items={[{ label: 'Cookie Policy' }]} />
@@ -207,9 +207,9 @@ export function CookiePolicyPage() {
 
       <div className="mt-6 space-y-6 text-sm leading-7 text-[#d1d0c5]/90">
         <section>
-          <h2 className="text-lg font-bold text-[#d1d0c5]">1. How TypeFlow Uses Cookies & Local Storage</h2>
+          <h2 className="text-lg font-bold text-[#d1d0c5]">1. How HorseTyping Uses Cookies & Local Storage</h2>
           <p className="mt-2">
-            TypeFlow distinguishes strictly essential browser storage from optional analytics and advertising cookies. Non-essential scripts are never initialized until you explicitly grant consent.
+            HorseTyping distinguishes strictly essential browser storage from optional analytics and advertising cookies. Non-essential scripts are never initialized until you explicitly grant consent.
           </p>
         </section>
 
@@ -262,8 +262,8 @@ export function DisclaimerPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <SeoHead
-        title="Disclaimer – TypeFlow"
-        description="Educational and ergonomic disclaimer for TypeFlow typing tests, calculators, and articles."
+        title="Disclaimer – HorseTyping"
+        description="Educational and ergonomic disclaimer for HorseTyping typing tests, calculators, and articles."
         canonicalPath="/disclaimer"
       />
       <Breadcrumbs items={[{ label: 'Disclaimer' }]} />
@@ -273,21 +273,21 @@ export function DisclaimerPage() {
         <section>
           <h2 className="text-lg font-bold text-[#d1d0c5]">Educational Purpose</h2>
           <p className="mt-2">
-            All typing guides, practice routines, calculators, and speed benchmarks published on TypeFlow are provided for general educational and informational purposes. Individual improvement rates depend on prior experience, consistency, and keyboard hardware.
+            All typing guides, practice routines, calculators, and speed benchmarks published on HorseTyping are provided for general educational and informational purposes. Individual improvement rates depend on prior experience, consistency, and keyboard hardware.
           </p>
         </section>
 
         <section>
           <h2 className="text-lg font-bold text-[#d1d0c5]">Ergonomic & Health Notice</h2>
           <p className="mt-2">
-            Posture and hand-placement guidance on TypeFlow does not constitute medical advice. If you experience persistent wrist, hand, or forearm discomfort while typing, pause practice and consult a qualified healthcare or occupational ergonomics professional.
+            Posture and hand-placement guidance on HorseTyping does not constitute medical advice. If you experience persistent wrist, hand, or forearm discomfort while typing, pause practice and consult a qualified healthcare or occupational ergonomics professional.
           </p>
         </section>
 
         <section>
           <h2 className="text-lg font-bold text-[#d1d0c5]">External Links & Advertising</h2>
           <p className="mt-2">
-            TypeFlow may display third-party advertisements through Google AdSense once active. Advertisements are clearly separated from interactive controls and do not constitute endorsements by TypeFlow.
+            HorseTyping may display third-party advertisements through Google AdSense once active. Advertisements are clearly separated from interactive controls and do not constitute endorsements by HorseTyping.
           </p>
         </section>
       </div>

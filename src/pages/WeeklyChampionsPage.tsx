@@ -165,8 +165,8 @@ export function WeeklyChampionsPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <SeoHead
-        title="Weekly Typing Champions & Leaderboard – TypeFlow"
-        description="Compete every Monday–Sunday for the Top 3 highest valid WPM podium spots on TypeFlow. View Weekly Champions, live rankings, prizes, and the Hall of Fame."
+        title="Weekly Typing Champions & Leaderboard – HorseTyping"
+        description="Compete every Monday–Sunday for the Top 3 highest valid WPM podium spots on HorseTyping. View Weekly Champions, live rankings, prizes, and the Hall of Fame."
         canonicalPath="/champions"
       />
 

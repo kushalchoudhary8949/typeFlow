@@ -171,8 +171,8 @@ async function emitActivityEvent(params: {
   const payload: Record<string, unknown> = {
     id: eventId,
     userId: params.userId,
-    userName: (params.userName || 'TypeFlow User').slice(0, 80),
-    userEmail: (params.userEmail || 'user@typeflow.example').slice(0, 160),
+    userName: (params.userName || 'HorseTyping User').slice(0, 80),
+    userEmail: (params.userEmail || 'user@horsetyping.tech').slice(0, 160),
     eventType: params.eventType,
     createdAt: serverTimestamp(),
   };
@@ -249,7 +249,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return [];
   });
 
-  const [contactEmail, setContactEmail] = useState('support@typeflow.example');
+  const [contactEmail, setContactEmail] = useState('support@horsetyping.tech');
   const [adsenseConfigured, setAdsenseConfigured] = useState(
     Boolean(import.meta.env.VITE_ADSENSE_PUBLISHER_ID)
   );
@@ -393,7 +393,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
           const profileObj: UserProfile = {
             uid: user.uid,
-            name: String(data.name || user.displayName || 'TypeFlow User').slice(0, 80),
+            name: String(data.name || user.displayName || 'HorseTyping User').slice(0, 80),
             email: String(data.email || user.email || '').slice(0, 160),
             avatarUrl: sanitizeAvatarUrl(data.avatarUrl) || safeAvatar,
             dailyGoalWpm: Number(data.dailyGoalWpm || 60),
@@ -433,10 +433,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             }
           }
         } else {
-          const initialName = (user.displayName || user.email?.split('@')[0] || 'TypeFlow User')
+          const initialName = (user.displayName || user.email?.split('@')[0] || 'HorseTyping User')
             .trim()
             .slice(0, 80);
-          const initialEmail = (user.email || 'user@typeflow.example').trim().slice(0, 160);
+          const initialEmail = (user.email || 'user@horsetyping.tech').trim().slice(0, 160);
           const initialRole: UserRole = isPrimaryAdmin ? 'admin' : 'user';
           const newProfileDoc: Record<string, unknown> = {
             uid: user.uid,
@@ -498,7 +498,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           const nowIso = new Date().toISOString();
           setUserProfile({
             uid: user.uid,
-            name: String(data.name || user.displayName || 'TypeFlow User').slice(0, 80),
+            name: String(data.name || user.displayName || 'HorseTyping User').slice(0, 80),
             email: String(data.email || user.email || '').slice(0, 160),
             avatarUrl: sanitizeAvatarUrl(data.avatarUrl) || safeAvatar,
             dailyGoalWpm: Number(data.dailyGoalWpm || 60),
@@ -981,7 +981,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
                 displayName: (
                   profile?.name ||
                   currentUser.displayName ||
-                  'TypeFlow User'
+                  'HorseTyping User'
                 ).slice(0, 80),
                 bestWpm: bestEntry.wpm,
                 bestAccuracy: bestEntry.accuracy,
@@ -1008,8 +1008,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
       void emitActivityEvent({
         userId: currentUser.uid,
-        userName: profile?.name || currentUser.displayName || 'TypeFlow User',
-        userEmail: profile?.email || currentUser.email || 'user@typeflow.example',
+        userName: profile?.name || currentUser.displayName || 'HorseTyping User',
+        userEmail: profile?.email || currentUser.email || 'user@horsetyping.tech',
         eventType: safeSessionType === 'practice' ? 'practice_completed' : 'test_completed',
         wpm: cleanWpm,
         accuracy: cleanAcc,
@@ -1040,7 +1040,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
       const boundedWpm = Math.max(10, Math.min(250, Math.round(dailyGoalWpm)));
       const boundedMinutes = Math.max(5, Math.min(240, Math.round(dailyGoalMinutes)));
-      const safeName = (displayName ?? userProfile.name).trim().slice(0, 80) || 'TypeFlow User';
+      const safeName = (displayName ?? userProfile.name).trim().slice(0, 80) || 'HorseTyping User';
 
       const userPath = `users/${currentUser.uid}`;
       try {

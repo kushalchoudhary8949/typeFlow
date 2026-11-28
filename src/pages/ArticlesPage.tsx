@@ -34,7 +34,7 @@ export function ArticlesPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <SeoHead
-        title="Typing Guides & Educational Articles – TypeFlow"
+        title="Typing Guides & Educational Articles – HorseTyping"
         description="Read practical, original guides on increasing typing speed, understanding WPM, learning touch typing, finger placement, accuracy, and coding fluency."
         canonicalPath="/articles"
       />

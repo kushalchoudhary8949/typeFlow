@@ -15,7 +15,7 @@ dotenv.config();
 
 const PORT = Number(process.env.PORT || 3000);
 const IS_DEV = process.env.NODE_ENV === 'development';
-const CONTACT_EMAIL = process.env.CONTACT_EMAIL || 'support@typeflow.example';
+const CONTACT_EMAIL = process.env.CONTACT_EMAIL || 'support@horsetyping.tech';
 const ADSENSE_PUBLISHER_ID = process.env.ADSENSE_PUBLISHER_ID || process.env.VITE_ADSENSE_PUBLISHER_ID || '';
 const DATA_DIR = path.resolve(process.cwd(), '.data');
 const STORE_FILE = path.join(DATA_DIR, 'store.json');
@@ -654,7 +654,7 @@ async function startServer() {
       id: submission.id,
       receivedAt: submission.createdAt,
       contactEmail: CONTACT_EMAIL,
-      message: 'Your message has been recorded. Thank you for contacting TypeFlow.',
+      message: 'Your message has been recorded. Thank you for contacting HorseTyping.',
     });
   });
 
@@ -695,7 +695,7 @@ async function startServer() {
       return;
     }
     res.type('text/plain').send(
-      `# TypeFlow ads.txt\n# Set ADSENSE_PUBLISHER_ID (e.g. pub-0000000000000000) in environment variables once approved by Google AdSense.\n`
+      `# HorseTyping ads.txt\n# Set ADSENSE_PUBLISHER_ID (e.g. pub-0000000000000000) in environment variables once approved by Google AdSense.\n`
     );
   });
 
@@ -724,11 +724,11 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`TypeFlow server running on http://0.0.0.0:${PORT}`);
+    console.log(`HorseTyping server running on http://localhost:${PORT}`);
   });
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start TypeFlow server:', err);
+  console.error('Failed to start HorseTyping server:', err);
   process.exit(1);
 });

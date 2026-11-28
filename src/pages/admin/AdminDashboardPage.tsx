@@ -142,8 +142,8 @@ export function AdminDashboardPage() {
     return (
       <div className={themeWrapperClass}>
         <SeoHead
-          title="Admin Console – TypeFlow"
-          description="TypeFlow Administrator Dashboard."
+          title="Admin Console – HorseTyping"
+          description="HorseTyping Administrator Dashboard."
           canonicalPath="/admin"
         />
         <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 text-slate-800 dark:bg-[#1e2022] dark:text-[#d1d0c5]">
@@ -159,8 +159,8 @@ export function AdminDashboardPage() {
     return (
       <div className={themeWrapperClass}>
         <SeoHead
-          title="Admin Sign In – TypeFlow"
-          description="Protected administrator portal for TypeFlow."
+          title="Admin Sign In – HorseTyping"
+          description="Protected administrator portal for HorseTyping."
           canonicalPath="/admin"
         />
         <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-12 text-slate-900 dark:bg-[#1e2022] dark:text-[#d1d0c5]">
@@ -170,7 +170,7 @@ export function AdminDashboardPage() {
               className="inline-flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900 hover:text-amber-600 dark:text-[#d1d0c5] dark:hover:text-[#e2b714]"
             >
               <Keyboard className="h-5 w-5 text-[#e2b714]" aria-hidden="true" />
-              <span>TypeFlow Admin</span>
+              <span>HorseTyping Admin</span>
             </Link>
             <button
               type="button"
@@ -194,7 +194,7 @@ export function AdminDashboardPage() {
                 </div>
                 <h1 className="mt-4 text-xl font-bold">Administrator Login</h1>
                 <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-[#9ea0a6]">
-                  Sign in with an authorized TypeFlow administrator Google account to access real-time user management, live typing analytics, and audit controls.
+                  Sign in with an authorized HorseTyping administrator Google account to access real-time user management, live typing analytics, and audit controls.
                 </p>
 
                 {authError && (
@@ -232,7 +232,7 @@ export function AdminDashboardPage() {
                   <span className="font-mono font-medium text-slate-800 dark:text-[#d1d0c5]">
                     {firebaseUser.email}
                   </span>
-                  ) does not have administrator permissions for TypeFlow.
+                  ) does not have administrator permissions for HorseTyping.
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-2.5">
@@ -247,7 +247,7 @@ export function AdminDashboardPage() {
                     to="/"
                     className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-[#3d4044] dark:text-[#d1d0c5] dark:hover:bg-[#323437]"
                   >
-                    Return to TypeFlow
+                    Return to HorseTyping
                   </Link>
                 </div>
               </>
@@ -269,7 +269,7 @@ export function AdminDashboardPage() {
             className="inline-flex items-center gap-2 text-base font-bold tracking-tight text-slate-900 dark:text-[#d1d0c5]"
           >
             <Keyboard className="h-5 w-5 text-[#e2b714]" aria-hidden="true" />
-            <span>TypeFlow</span>
+            <span>HorseTyping</span>
             <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-[#e2b714]/15 dark:text-[#e2b714]">
               Admin
             </span>
@@ -324,7 +324,7 @@ export function AdminDashboardPage() {
           className="flex w-full items-center gap-2.5 rounded-lg px-3.5 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:text-[#9ea0a6] dark:hover:bg-[#323437] dark:hover:text-[#d1d0c5]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Back to TypeFlow</span>
+          <span>Back to HorseTyping</span>
         </Link>
         <button
           type="button"
@@ -341,8 +341,8 @@ export function AdminDashboardPage() {
   return (
     <div className={themeWrapperClass}>
       <SeoHead
-        title={`${activeNavMeta.label} – TypeFlow Admin`}
-        description="TypeFlow Administrator Dashboard for user monitoring, typing analytics, and platform moderation."
+        title={`${activeNavMeta.label} – HorseTyping Admin`}
+        description="HorseTyping Administrator Dashboard for user monitoring, typing analytics, and platform moderation."
         canonicalPath="/admin"
       />
 
@@ -382,7 +382,7 @@ export function AdminDashboardPage() {
               <div>
                 <h1 className="text-base font-bold sm:text-lg">{activeNavMeta.label}</h1>
                 <p className="hidden text-[11px] text-slate-500 sm:block dark:text-[#9ea0a6]">
-                  Connected to TypeFlow Cloud Firestore ({users.length} users · {results.length} sessions)
+                  Connected to HorseTyping Cloud Firestore ({users.length} users · {results.length} sessions)
                 </p>
               </div>
             </div>

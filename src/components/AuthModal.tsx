@@ -23,16 +23,32 @@ export function AuthModal() {
 
   if (!isAuthModalOpen) return null;
 
+  const isUnapprovedIp =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === '0.0.0.0' || window.location.hostname === '127.0.0.1');
+
+  function handleSwitchToLocalhost() {
+    const port = window.location.port ? `:${window.location.port}` : '';
+    window.location.href = `http://localhost${port}${window.location.pathname}${window.location.search}${window.location.hash}`;
+  }
+
   async function handleGoogleSignIn() {
     setError('');
     try {
       await signInWithGoogle();
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : 'Could not complete Google sign-in. Please ensure popups are allowed and try again.'
-      );
+      const errStr = err instanceof Error ? err.message : String(err);
+      if (errStr.includes('auth/unauthorized-domain')) {
+        setError(
+          `Domain "${window.location.hostname}" is not authorized for Firebase Google Sign-In. Please switch to http://localhost:${window.location.port || '3000'} or add "${window.location.hostname}" in Firebase Console > Authentication > Settings > Authorized domains.`
+        );
+      } else {
+        setError(
+          err instanceof Error
+            ? err.message
+            : 'Could not complete Google sign-in. Please ensure popups are allowed and try again.'
+        );
+      }
     }
   }
 
@@ -47,7 +63,7 @@ export function AuthModal() {
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 id="auth-modal-title" className="text-lg font-semibold">
-              Sign in to TypeFlow
+              Sign in to HorseTyping
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-[#9ea0a6]">
               Accounts are optional. Sign in with Google to save your typing history in Cloud Firestore, track streaks, and manage personal goals across devices.
@@ -64,12 +80,37 @@ export function AuthModal() {
         </div>
 
         <div className="mt-6 space-y-4">
+          {isUnapprovedIp && (
+            <div className="rounded-md border border-[#e2b714]/40 bg-[#e2b714]/10 p-3 text-xs text-[#e2b714]">
+              <p className="font-semibold">Notice: Accessing via {window.location.hostname}</p>
+              <p className="mt-1 text-[#d1d0c5]">
+                Firebase Google Sign-In requires an authorized domain. Switching to <strong>localhost</strong> is recommended.
+              </p>
+              <button
+                type="button"
+                onClick={handleSwitchToLocalhost}
+                className="mt-2.5 inline-flex items-center rounded bg-[#e2b714] px-2.5 py-1 text-xs font-semibold text-[#1e2022] hover:bg-[#f0c729]"
+              >
+                Switch to localhost:{window.location.port || '3000'}
+              </button>
+            </div>
+          )}
+
           {error && (
             <div
               role="alert"
               className="rounded-md border border-[#ca4754]/50 bg-[#ca4754]/10 px-3 py-2 text-xs text-[#f28b95]"
             >
-              {error}
+              <p>{error}</p>
+              {(isUnapprovedIp || error.includes('unauthorized')) && (
+                <button
+                  type="button"
+                  onClick={handleSwitchToLocalhost}
+                  className="mt-2 inline-flex items-center rounded border border-[#ca4754] px-2.5 py-1 text-xs font-medium text-[#d1d0c5] hover:bg-[#ca4754]/20"
+                >
+                  Open in http://localhost:{window.location.port || '3000'}
+                </button>
+              )}
             </div>
           )}
 

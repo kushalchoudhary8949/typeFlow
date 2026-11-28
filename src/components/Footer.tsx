@@ -15,7 +15,7 @@ export function Footer() {
               className="inline-flex items-center gap-2 text-base font-bold text-[#d1d0c5] hover:text-[#e2b714]"
             >
               <Keyboard className="h-4 w-4 text-[#e2b714]" aria-hidden="true" />
-              <span>TypeFlow</span>
+              <span>HorseTyping</span>
             </Link>
             <p className="mt-3 text-xs leading-relaxed text-[#9ea0a6]">
               Master Your Typing. Unlock Your Speed. A free typing practice platform for students, developers, and professionals.
@@ -125,7 +125,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-3 border-t border-[#3d4044] pt-6 text-xs text-[#646669] sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 TypeFlow. All rights reserved.</p>
+          <p>© 2026 HorseTyping. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-4">
             <a href="/sitemap.xml" className="hover:text-[#d1d0c5]">
               Sitemap

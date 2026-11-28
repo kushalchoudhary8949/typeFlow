@@ -133,7 +133,7 @@ export function TypingToolsPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <SeoHead
-        title={`${meta.title} – TypeFlow Typing Tools`}
+        title={`${meta.title} – HorseTyping Typing Tools`}
         description={meta.description}
         canonicalPath={tool ? `/typing-tools/${activeTool}` : '/typing-tools'}
       />
